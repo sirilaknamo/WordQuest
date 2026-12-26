@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#15152c">
 <meta name="description" content="เกมฝึกทักษะภาษาไทย 2 ด่าน พร้อมคำอธิบายและระบบคะแนน">
 <title>คำมหาสนุก | Word Quest</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('wordquest-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 
 :root{--ink:#303354;--sub:#77758d;--purple:#7555c7;--violet:#6245ae;--pink:#ffb4c9;--cream:#fff9ec;--green:#37a873;--red:#d65c75;--edge:#eae5f1}
@@ -28,11 +29,48 @@ body{background:radial-gradient(ellipse at 4% 12%,#35275e 0,transparent 45%),rad
 @media(max-width:650px){.shell{padding:16px 12px 24px}.top{margin-bottom:16px;flex-wrap:wrap}.hero{padding:20px;gap:10px}.hero h1{letter-spacing:-1px;font-size:42px}.best-line{justify-content:center}.option{min-height:62px}.quiz-actions .primary{width:100%}.level-title{font-size:19px}.hero p{font-size:15px}.result-actions button{min-width:140px}.top-actions{gap:6px}.mini{padding:9px 11px}.brand strong{font-size:21px}}
 @media(max-width:360px){.brand strong{font-size:17px}.mini{font-size:12px}.hero h1{font-size:36px}.hero{padding:16px}.hero-meta{gap:7px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Light theme — keep the arcade layout and all game states */
+:root[data-theme="light"]{color-scheme:light;--ink:#292541;--sub:#615b76;--purple:#6946ba;--violet:#57379d;--edge:#e1d8ef}
+html[data-theme="light"] body{background:radial-gradient(ellipse at 4% 12%,#e9ddff,transparent 48%),radial-gradient(ellipse at 96% 85%,#d8f3ee,transparent 45%),#faf8ff}
+html[data-theme="light"] .brand small,html[data-theme="light"] .footer{color:#6d6384}
+html[data-theme="light"] .logo{background:#7955ca;color:white;box-shadow:0 4px 0 #513796}
+html[data-theme="light"] .mini,html[data-theme="light"] .secondary{background:#fff;color:#57379d;border-color:#d9cdeb}
+html[data-theme="light"] .mini:hover,html[data-theme="light"] .secondary:hover{background:#f0e8ff}
+html[data-theme="light"] .hero{background:linear-gradient(130deg,#fff,#fff8ee 72%,#eee6ff);border-color:#fff;box-shadow:0 24px 70px #59478b20}
+html[data-theme="light"] .hero h1 span,html[data-theme="light"] .hud-left,html[data-theme="light"] .level .count{color:#6946ba}
+html[data-theme="light"] .hero p,html[data-theme="light"] .hero-meta,html[data-theme="light"] .best-line{color:#615b76}
+html[data-theme="light"] .tag,html[data-theme="light"] .q-icon,html[data-theme="light"] .level-icon{background:#eee5ff;color:#57379d}
+html[data-theme="light"] .level:nth-child(2) .level-icon{background:#fff0ce}
+html[data-theme="light"] .primary{background:#7555c7;color:#fff;border-color:#7555c7;box-shadow:0 5px 0 #53399d}
+html[data-theme="light"] .primary:hover{background:#6544b4}
+html[data-theme="light"] .level,html[data-theme="light"] .quiz-card,html[data-theme="light"] .result-card{background:#fff;border-color:#e6dff1;box-shadow:0 16px 50px #66529417}
+html[data-theme="light"] .score{background:#fff3d1;color:#795500;border-color:#e9cf83}
+html[data-theme="light"] .progress{background:#e5dcf3}
+html[data-theme="light"] .progress>div{background:linear-gradient(90deg,#9471e5,#39aa8d)}
+html[data-theme="light"] .question{color:#292541}
+html[data-theme="light"] .option{background:#fcfaff;border-color:#e2d9ef;color:#292541}
+html[data-theme="light"] .option:hover:not(:disabled){background:#f0e8ff;border-color:#9572db}
+html[data-theme="light"] .letter{background:#eee5fa;color:#6844b2}
+html[data-theme="light"] .option.correct{background:#e4f8ed;border-color:#65b88e;color:#185b3b}
+html[data-theme="light"] .option.correct .letter{background:#287d55;color:#fff}
+html[data-theme="light"] .option.wrong{background:#fff0f3;border-color:#e69aad;color:#98354f}
+html[data-theme="light"] .option.wrong .letter{background:#b34460;color:#fff}
+html[data-theme="light"] .feedback{background:#effbf4;border-color:#b4dfc8}
+html[data-theme="light"] .feedback.no{background:#fff1f4;border-color:#efbac8}
+html[data-theme="light"] .feedback h3,html[data-theme="light"] .good{color:#216c48}
+html[data-theme="light"] .feedback.no h3,html[data-theme="light"] .bad{color:#98354f}
+html[data-theme="light"] .feedback p,html[data-theme="light"] .big-score small{color:#615b76}
+html[data-theme="light"] .stat{background:#f5efff}
+html[data-theme="light"] .review-item{border-color:var(--edge)}
+html[data-theme="light"] button:focus-visible{outline-color:#6946ba}
+.top-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:650px){.top-actions{max-width:100%}.top{gap:10px}}
 </style>
 </head>
 <body>
 <main class="shell">
-<header class="top"><div class="brand"><div class="logo" aria-hidden="true">✦</div><div><strong>คำมหาสนุก</strong><small>WORD QUEST</small></div></div><div class="top-actions"><button class="mini" id="sound" aria-pressed="false" title="เปิดหรือปิดเสียง">🔇 <span>เสียงปิด</span></button><button class="mini hidden" id="home">⌂ <span>หน้าหลัก</span></button></div></header>
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">✦</div><div><strong>คำมหาสนุก</strong><small>WORD QUEST</small></div></div><div class="top-actions"><button type="button" class="mini" id="theme-toggle" aria-label="สลับโหมดสี" aria-pressed="false">☀️ <span>โหมดสว่าง</span></button><button class="mini" id="sound" aria-pressed="false" title="เปิดหรือปิดเสียง">🔇 <span>เสียงปิด</span></button><button class="mini hidden" id="home">⌂ <span>หน้าหลัก</span></button></div></header>
 <section class="stage active" id="start" aria-labelledby="welcome">
 <div class="hero"><div><span class="tag">✦ เกมฝึกทักษะภาษาไทย</span><h1 id="welcome">คำ<span>มหาสนุก!</span></h1><p>ออกผจญภัยในโลกของคำกับน้องโมจิ ฝึกคิด จับความหมาย และไขปริศนาคำใบ้ไปด้วยกัน</p><button type="button" class="primary" id="play">เริ่มเล่นเกม <span aria-hidden="true">→</span></button><div class="best-line" id="best-home">สถิติสูงสุด: ยังไม่ได้เล่น</div><div class="hero-meta"><span>✦ 2 ด่าน</span><span>✦ 6 คำถาม</span><span>✦ ไม่จำกัดเวลา</span><span>✦ เปิด–ปิดเสียงได้</span></div></div>
 <div class="art" aria-label="น้องโมจิ มาสคอตกระต่ายอ่านหนังสือ" role="img"><div class="art-orbit"></div><div class="art-disc"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="word-chip chip1">คิด</span><span class="word-chip chip2">คำ</span><div class="mascot"><div class="ear l"></div><div class="ear r"></div><div class="head"><div class="face"><span class="eye l"></span><span class="eye r"></span><span class="cheek l"></span><span class="cheek r"></span><span class="mouth"></span></div></div><div class="book"><div class="page">ก</div><div class="page">ข</div></div><div class="paw l"></div><div class="paw r"></div></div></div></div>
@@ -84,5 +122,7 @@ document.addEventListener('keydown',e=>{
   else if(answered&&e.key==='Enter'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();$('next').click();}
 });
 </script>
-</body>
+<script>
+(()=>{const root=document.documentElement,btn=document.getElementById('theme-toggle');function apply(theme){root.dataset.theme=theme;const light=theme==='light';btn.textContent=light?'🌙 โหมดมืด':'☀️ โหมดสว่าง';btn.setAttribute('aria-label',light?'เปลี่ยนเป็นโหมดมืด':'เปลี่ยนเป็นโหมดสว่าง');btn.setAttribute('aria-pressed',String(light));document.querySelector('meta[name="theme-color"]').content=light?'#faf8ff':'#15152c';}apply(root.dataset.theme||'dark');btn.addEventListener('click',()=>{const theme=root.dataset.theme==='light'?'dark':'light';apply(theme);try{localStorage.setItem('wordquest-theme',theme)}catch(e){}})})();
+</script></body>
 </html>
